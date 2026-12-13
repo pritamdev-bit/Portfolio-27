@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 266 300" preserveAspectRatio="none">
+  <path fill="none" stroke="black" stroke-width="1" vector-effect="non-scaling-stroke"
+    stroke-linecap="round" stroke-linejoin="round" d="M12 4.5
+    C45 2 80 7 110 4 C149 2 167 5 194 3.4 Q212 2 248 4 L255 4
+    Q262 4 261.5 12 Q260 41 262 68 Q263 90 261 125
+    C259 145 263 169 261.6 202 Q260 233 262 262 L261 289
+    Q261 295 255 295.5 C243 297 229 294 206 295.4
+    Q171 297 135 295 C118 294 90 297 63 295.4 Q26 294 10 296
+    Q3 296 4.3 288 L5 268 Q3 229 4 206 C6 157 2 144 4 104
+    Q5 87 4 60 L5 15 Q4 5 12 4.5 Z"/>
+</svg>

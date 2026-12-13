@@ -1,0 +1,20 @@
+.job {
+  position: relative;
+  padding-left: 49px;
+  margin-top: 14px;
+  font-size: 19px;
+}
+.job:before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 1px;
+  width: 16px;
+  height: 36px;
+  background: currentColor;
+  mask: url("/ink/timeline.svg") center / contain no-repeat;
+}
+.job small {
+  display: block;
+  font-size: 15px;
+}

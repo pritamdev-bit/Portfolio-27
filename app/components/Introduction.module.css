@@ -1,0 +1,39 @@
+.intro {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, 276px);
+  column-gap: clamp(12px, 12vw - 48px, 48px);
+  align-items: center;
+  font-size: 16px;
+  line-height: 1.25;
+}
+.portrait {
+  aspect-ratio: 1;
+}
+.portrait img {
+  /* Account for the faded lower edge when centering the visible sketch. */
+  transform: translateY(2%);
+  mask-image: linear-gradient(black 79%, transparent);
+}
+.intro h1 {
+  font-size: clamp(29px, 8.3vw, 42px);
+  line-height: 1.08;
+  margin-bottom: 2px;
+}
+.role {
+  font-size: clamp(19px, 5vw, 23px);
+  line-height: 1.15;
+  margin-bottom: 12px;
+}
+.bio {
+  max-width: 9.5em;
+}
+@media (min-width: 521px) {
+  .portrait {
+    margin-block: -22px;
+  }
+}
+@media (max-width: 465px) {
+  .intro {
+    font-size: 15px;
+  }
+}

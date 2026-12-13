@@ -1,0 +1,53 @@
+.social,
+.compact {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.social {
+  gap: 19px;
+  font-size: 24px;
+  margin-top: 20px;
+}
+.compact {
+  margin-top: 3px;
+  gap: 11px;
+  font-size: 19px;
+}
+.compact > * {
+  position: relative;
+  padding: 5px;
+}
+.compact > :nth-child(even):before {
+  transform: scaleX(-1) rotate(2deg);
+}
+.compact > :nth-child(3):before {
+  transform: rotate(89deg);
+}
+.social span,
+.compact span {
+  opacity: 0.65;
+  cursor: default;
+  transition: opacity 240ms ease;
+}
+:is(.social, .compact) span:hover {
+  opacity: 1;
+}
+.social svg,
+.compact svg {
+  width: 1.06em;
+  height: 1.06em;
+  transition: color 240ms ease;
+}
+:is(.social, .compact) > :is(:hover, :focus-visible) svg {
+  color: color-mix(in srgb, var(--accent), white var(--accent-lift, 0%));
+}
+.social a:hover,
+.compact a:hover {
+  transform: rotate(-3deg) scale(1.06);
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.social, .compact) :is(span, svg) {
+    transition: none;
+  }
+}

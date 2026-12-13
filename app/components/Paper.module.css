@@ -1,0 +1,74 @@
+.skip {
+  position: absolute;
+  z-index: 2;
+  top: 14px;
+  left: 8%;
+  padding: 8px;
+  background: var(--paper);
+}
+.skip:not(:focus) {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  padding: 0;
+}
+.desk {
+  padding: 30px clamp(13px, 2.8vw, 24px) 48px;
+}
+.sheet {
+  --section-gap: clamp(56px, 10vw, 76px);
+  --gutter: clamp(26px, 17vw - 80px, 53px);
+  --paper-texture:
+    linear-gradient(#fffefa38, #fffefa38),
+    url("/art-paper.webp") center top / 480px auto repeat white;
+  position: relative;
+  isolation: isolate;
+  max-width: 744px;
+  margin: auto;
+  padding: 24px var(--gutter) 54px;
+}
+.paper {
+  position: absolute;
+  z-index: -1;
+  inset: -8px -0.7%;
+  pointer-events: none;
+  /* Cast both shadows from the torn silhouette, leaving the ink untouched. */
+  filter:
+    drop-shadow(1px 3px 2px #29241e36)
+    drop-shadow(4px 13px 13px #29241e42);
+}
+.paper:before,
+.paper:after {
+  content: "";
+  position: absolute;
+}
+.paper:before {
+  /* Keep the backing inside the deepest tears as the sheet grows taller. */
+  inset: 1.5% 2.5%;
+  background: var(--paper);
+}
+.paper:after {
+  inset: 0;
+  mask: url("/ink/torn-sheet.svg") center / 100% 100% no-repeat;
+  background: var(--paper-texture);
+  filter: var(--paper-tone, none);
+}
+[data-theme="dark"] .sheet {
+  --paper-tone: grayscale(1) invert(1) contrast(0.76) brightness(0.92);
+}
+[data-theme="dark"] .paper {
+  filter: drop-shadow(1px 3px 2px #0009) drop-shadow(4px 13px 13px #0008);
+}
+.sheet main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  margin-block: var(--section-gap);
+}
+@media (max-width: 600px) {
+  .sheet {
+    --gutter: 5vw;
+    padding: 25px var(--gutter) 35px;
+  }
+}

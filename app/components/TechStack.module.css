@@ -1,0 +1,45 @@
+.icons,
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.icons {
+  margin-top: 9px;
+  font-size: 20px;
+  gap: 10px clamp(10px, 2.4vw, 17px);
+}
+
+.details {
+  margin-top: 16px;
+  gap: 12px 20px;
+  font-size: 16px;
+}
+
+.details > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.details svg {
+  font-size: 18px;
+}
+:is(.icons, .details) svg {
+  transition: color 240ms ease, transform 240ms ease;
+}
+button:is(:hover, :focus-visible) .icons svg,
+:is(.icons, .details) > span:hover svg {
+  color: color-mix(in srgb, var(--accent), white var(--accent-lift, 0%));
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(.icons, .details) > span:hover svg {
+    transform: scale(1.12);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.icons, .details) svg {
+    transition: none;
+  }
+}

@@ -1,0 +1,28 @@
+.iconButton {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 33px;
+  font-size: 21px;
+}
+.iconButton:hover {
+  transform: rotate(-3deg) scale(1.06);
+}
+.control,
+.iconButton {
+  --ink-frame: url("/ink/control.svg");
+}
+.control:before,
+.iconButton:before,
+.outline:before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  background: currentColor;
+  mask: var(--ink-frame) center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.outline {
+  --ink-frame: url("/ink/frame.svg");
+}

@@ -1,0 +1,22 @@
+.quote {
+  composes: outline from "./Sketch.module.css";
+  --ink-frame: url("/ink/quote.svg");
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  margin-bottom: var(--section-gap);
+  padding: 16px 12px;
+  min-height: 50px;
+  font-size: 18px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.quote:before {
+  opacity: 0.65;
+}
+.quote figcaption {
+  align-self: end;
+  margin-left: auto;
+  font-size: 15px;
+}
