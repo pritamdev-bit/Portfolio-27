@@ -3,3 +3,24 @@ node_modules/
 .env*
 *.log
 !.env.example
+
+# Private reference files
+/information/profilephoto.jpg
+/information/portfolio-mockup.png
+
+# Build and deployment output
+/out/
+/build/
+/coverage/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# Local keys and editor files
+*.pem
+*.key
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+*.swp
