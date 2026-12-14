@@ -2,8 +2,8 @@ import { contacts, profile } from "./portfolio";
 import { projects } from "./projects";
 import { site } from "./site.mjs";
 
-const title = `${site.name} — ${site.role}`;
-const description = `${site.name} is a software developer who builds web apps and desktop tools with React, TypeScript, and Rust. Explore Fly, swty.click, One Mail, and Pollcast.`;
+const title = `${site.name} | ${site.role}`;
+const description = `${site.name} is a software developer who builds web apps and desktop tools.`;
 const summary = "Web apps and desktop tools, from peer-to-peer file sharing to live polls.";
 const alt = `${site.name}, ${site.role}. An ink portrait framed by torn white paper on a corkboard.`;
 const socials = contacts.filter(({ href }) => href.startsWith("https://"));
