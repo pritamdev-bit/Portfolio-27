@@ -8,6 +8,16 @@
 }
 .portrait {
   aspect-ratio: 1;
+  --sketch-filter: grayscale(1) brightness(1.22) contrast(1.08);
+}
+/* The transparent illustration keeps natural pencil shading on dark paper. */
+[data-theme="dark"] .portrait {
+  --dark-ink-opacity: 0;
+  --dark-color-opacity: 1;
+}
+[data-theme="dark"] .portrait img {
+  /* Swap layers immediately so the inverted ink never flashes during a theme change. */
+  transition-property: filter;
 }
 .portrait img {
   /* Account for the faded lower edge when centering the visible sketch. */

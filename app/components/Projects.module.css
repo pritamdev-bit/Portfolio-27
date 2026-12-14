@@ -15,15 +15,43 @@
   text-align: left;
   font-size: 14px;
   line-height: 1.3;
-  cursor: zoom-in;
+  cursor: pointer;
 }
 article:nth-child(even) .card {
   --ink-frame: url("/ink/frame-alt.svg");
 }
-article:nth-child(4n + 3) .card:before {
+/* The white stroke supplies the ink mask. The full shape holds the paper tint. */
+.grid .card:before {
+  mask-mode: luminance;
+}
+.card:after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  pointer-events: none;
+  mask: var(--ink-frame) center / 100% 100% no-repeat;
+  background:
+    radial-gradient(ellipse at 48% 46%, transparent 43%, #99530c33 100%),
+    radial-gradient(ellipse at 4% 92%, #c987272b, transparent 40%),
+    url("/art-paper.webp") center / 360px auto #faebc7;
+  background-blend-mode: multiply;
+  opacity: 0;
+}
+[data-theme="dark"] .card:after {
+  /* Let the original black paper grain show through the uneven fading. */
+  background:
+    radial-gradient(ellipse at 14% 0%, #d8d9d820, transparent 62%),
+    radial-gradient(ellipse at 96% 90%, #c1c5ca12, transparent 42%),
+    linear-gradient(154deg, #bfc3ca37, #bfc3ca29 54%, #bfc3ca1c);
+  background-blend-mode: normal;
+}
+article:nth-child(4n + 3) .card:before,
+article:nth-child(4n + 3) .card:after {
   transform: scaleX(-1);
 }
-article:nth-child(4n) .card:before {
+article:nth-child(4n) .card:before,
+article:nth-child(4n) .card:after {
   transform: scaleY(-1);
 }
 .hoverFrame {
@@ -42,57 +70,59 @@ article:nth-child(4n) .card:before {
   stroke-dashoffset: 1.05;
 }
 @media (prefers-reduced-motion: no-preference) {
+  .card:after {
+    transition: opacity 350ms ease-in-out;
+  }
   .hoverFrame {
     transition: stroke-dashoffset 620ms cubic-bezier(0.35, 0.08, 0.65, 0.92);
   }
 }
+.card:focus-within:after {
+  opacity: 1;
+}
 @media (hover: hover) {
+  .card:hover:after {
+    opacity: 1;
+  }
   .card:hover .hoverFrame {
     stroke-dashoffset: 0;
   }
+}
+.card:hover {
+  text-decoration: none;
 }
 .card:hover .title {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-/* Keep the entire drawing visible, including One Mail's wider side-by-side layout. */
+/* Center the frame on the actual artwork inside each 4:3 slot. */
 .thumbnail {
+  display: grid;
+  width: 100%;
   aspect-ratio: 4/3;
+  align-items: center;
+}
+.drawing,
+.imageFrame {
+  grid-area: 1 / 1;
+  width: 100%;
+  aspect-ratio: var(--art-ratio);
+}
+.drawing img {
+  clip-path: var(--art-clip);
+}
+.imageFrame {
+  position: relative;
+  pointer-events: none;
+  opacity: 0.82;
 }
 .card > span:not(.thumbnail) {
   margin-inline: 5px;
 }
 .title {
+  margin: 16px 5px 0;
+  font-weight: 400;
   font-size: 19px;
-  margin-top: 16px;
-}
-.dialog {
-  composes: outline from "./Sketch.module.css";
-  overscroll-behavior: contain;
-  width: min(92vw, 760px);
-  background: var(--paper);
-  color: inherit;
-  padding: 17px;
-  border: none;
-  border-radius: 12px 8px 10px 7px;
-}
-.dialog:before {
-  inset: 0;
-  opacity: 0.8;
-}
-.dialog::backdrop {
-  background: #12111899;
-}
-.dialog .thumbnail {
-  max-width: 96dvh;
-  margin-inline: auto;
-}
-.caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 24px;
-  margin-bottom: 10px;
 }
 @media (max-width: 600px) {
   .grid {

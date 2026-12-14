@@ -1,6 +1,5 @@
-import ColorSketch from "./ColorSketch";
+import ProjectArtwork from "./ProjectArtwork";
 import { projects } from "../data/projects";
-import ProjectPreview from "./ProjectPreview";
 import TechStack from "./TechStack";
 import styles from "./Projects.module.css";
 
@@ -9,12 +8,12 @@ function ProjectCard({ project }) {
 
   return (
     <article>
-      <ProjectPreview
-        name={name}
-        description={description}
-        image={image}
-        color={color}
-        stack={<TechStack technologies={technologies} />}
+      <a
+        className={styles.card}
+        href={project.href}
+        aria-label={`${name} — ${description} (opens in a new tab)`}
+        target="_blank"
+        rel="noopener noreferrer"
       >
         <svg
           className={styles.hoverFrame}
@@ -37,19 +36,18 @@ function ProjectCard({ project }) {
               Q 4.6 5.2 13 4.8 Z"
           />
         </svg>
-        <ColorSketch
-          className={styles.thumbnail}
+        <ProjectArtwork
           sketch={image}
           color={color}
-          alt=""
+          alt={project.alt}
           sizes="(max-width: 520px) 85vw, 290px"
         />
-        <span className={styles.title} translate="no">
+        <h3 className={styles.title} translate="no">
           {name}
-        </span>
+        </h3>
         <span>{description}</span>
         <TechStack technologies={technologies} compact />
-      </ProjectPreview>
+      </a>
     </article>
   );
 }

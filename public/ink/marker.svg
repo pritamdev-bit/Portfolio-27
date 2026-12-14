@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 32" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="nib" x2="0" y2="1">
+      <stop stop-opacity=".68"/>
+      <stop offset=".07" stop-opacity="1"/>
+      <stop offset=".14" stop-opacity=".91"/>
+      <stop offset=".17" stop-opacity=".76"/>
+      <stop offset=".2" stop-opacity=".94"/>
+      <stop offset=".55" stop-opacity="1"/>
+      <stop offset=".78" stop-opacity=".94"/>
+      <stop offset=".84" stop-opacity=".83"/>
+      <stop offset=".86" stop-opacity=".96"/>
+      <stop offset="1" stop-opacity=".74"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#nib)" d="M5 3.4 22 2.7 26 3 38 2.5 48 2.8 Q63 3.7 87 2.3
+    L91 2.6 115 1.7 124 2.2 147 1.6 151 1.9 162 1.1 178 1.6 198 .8
+    197 4 199 3.8 198 6 199 6 197 13 198 14 195 21 196 22 194 26
+    195 27 194 29 178 28.6 170 29.3 161 28.7 144 29.6 140 29.2
+    Q117 28.2 102 29.3 L88 29.6 83 29.2 68 30 64 29.6 46 30.4
+    42 30 24 30.8 20 30.3 1 31 2 28 .7 27 2.4 24 1 23 3 16 2.4 15
+    4.8 8 3 8 4 6 3.5 5Z"/>
+  <path opacity=".48" d="M6 2.3 51 1.9 98 2.2 137 1 196 .1 187 2 89 3.6 21 3.2 4 4Z
+    M1 30 34 29.6 87 28.6 144 28.2 193 28 185 29.2 113 30.4 43 30.8 6 31.8Z"/>
+  <path opacity=".29" d="M1 17 6 1.4 12 2 7 30 0 31Z M190 1 199 0 200 4 194 30 188 29Z"/>
+</svg>

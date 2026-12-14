@@ -3,17 +3,30 @@
 }
 :root {
   --paper: #fafaf9;
-  --desk: #dedcd9;
+  --desk: #cbb49a;
+  --board-wash: #c9c0b79e;
   --ink: #131214;
+  --selection: #ffda38b8;
+  --selection-ink: #271d0d;
   scroll-behavior: smooth;
   scroll-padding-top: 72px;
 }
 :root[data-theme="dark"] {
   --paper: #242326;
-  --desk: #151417;
+  --desk: #302a28;
+  --board-wash: #191a1ce6;
   --ink: #faf7ef;
+  --selection: #a5e6cedb;
+  --selection-ink: #102a24;
   --accent-lift: 32%;
   color-scheme: dark;
+}
+::selection {
+  background-color: var(--selection);
+  color: var(--selection-ink);
+}
+img::selection {
+  background-color: transparent;
 }
 body,
 h1,
@@ -29,9 +42,10 @@ body {
     cursive;
   color: var(--ink);
   background:
-    linear-gradient(125deg, #ffffff38, transparent 48%, #30251c10),
-    url(/grain.svg), var(--desk);
-  background-blend-mode: soft-light, soft-light, normal;
+    radial-gradient(ellipse at 12% 0%, #fff5df26, transparent 56%),
+    linear-gradient(125deg, transparent 25%, #291a1124),
+    linear-gradient(var(--board-wash), var(--board-wash)),
+    url("/cork.webp") center top / 570px auto repeat var(--desk);
 }
 :is(a, button):focus-visible {
   outline: 2px solid currentColor;

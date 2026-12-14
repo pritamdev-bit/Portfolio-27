@@ -22,6 +22,7 @@ import {
   SiVite,
 } from "react-icons/si";
 import { TbNetwork } from "react-icons/tb";
+import PaperTooltip from "./PaperTooltip";
 import styles from "./TechStack.module.css";
 
 const icons = {
@@ -56,8 +57,10 @@ export default function TechStack({ technologies, compact = false }) {
       {items.map((name) => {
         const [Icon, color] = icons[name];
         return (
-          <span key={name} title={compact ? name : undefined}>
-            <Icon aria-hidden="true" style={{ "--accent": color }} />
+          <span key={name} role={compact ? "img" : undefined} aria-label={compact ? name : undefined}>
+            <PaperTooltip label={name}>
+              <Icon aria-hidden="true" style={{ "--accent": color }} />
+            </PaperTooltip>
             {!compact && name}
           </span>
         );

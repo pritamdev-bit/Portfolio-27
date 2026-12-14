@@ -16,16 +16,24 @@
   mix-blend-mode: multiply;
 }
 [data-theme="dark"] .ink {
+  opacity: var(--dark-ink-opacity, 1);
   filter: invert(1);
   mix-blend-mode: screen;
 }
-.color {
+.art .color {
   opacity: 0;
+  filter: var(--sketch-filter, none);
+  /* Only animate color filters. A partial inversion turns the ink's white background gray. */
+  transition-property: opacity, filter;
 }
-:is(.art:hover, button:hover .art, button:focus-visible .art) .color {
+[data-theme="dark"] .color {
+  opacity: var(--dark-color-opacity, 0);
+}
+:is(.art:hover, article:hover .art, article:focus-within .art) .color {
   opacity: 1;
+  filter: none;
 }
-:is(.art:hover, button:hover .art, button:focus-visible .art) .ink {
+:is(.art:hover, article:hover .art, article:focus-within .art) .ink {
   opacity: 0;
 }
 @media (prefers-reduced-motion: reduce) {

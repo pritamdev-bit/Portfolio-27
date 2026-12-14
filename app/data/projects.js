@@ -10,8 +10,10 @@ import pollcastColor from "../../information/PollCast live polling dashboard.png
 export const projects = [
   {
     name: "Fly",
+    href: "https://getfly.space",
     description: "Peer-to-peer file sharing",
     image: fly,
+    alt: "Fly showing a share link and code for a ZIP file",
     color: flyColor,
     technologies: [
       "Tauri",
@@ -26,8 +28,10 @@ export const projects = [
   },
   {
     name: "swty.click",
+    href: "https://swty.click",
     description: "Short links and bio pages",
     image: swty,
+    alt: "swty.click form for shortening a URL or creating a bio page",
     color: swtyColor,
     technologies: [
       "Astro",
@@ -45,8 +49,10 @@ export const projects = [
   },
   {
     name: "One Mail",
+    href: "https://github.com/pritamdev-bit/one-mail",
     description: "Multi-account email",
     image: oneMail,
+    alt: "One Mail inbox with Gmail, Zoho Mail, and iCloud accounts",
     color: oneMailColor,
     technologies: [
       "Tauri",
@@ -60,8 +66,10 @@ export const projects = [
   },
   {
     name: "Pollcast",
+    href: "https://pollcast.pritam.codes",
     description: "Live polls",
     image: pollcast,
+    alt: "Pollcast showing live votes on a four-day workweek",
     color: pollcastColor,
     technologies: [
       "React",

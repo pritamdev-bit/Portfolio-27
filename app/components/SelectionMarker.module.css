@@ -1,0 +1,23 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+  overflow: clip;
+}
+.layer > span {
+  position: absolute;
+  background: var(--selection);
+  mask: url("/ink/marker.svg") center / 100% 100% no-repeat;
+}
+.layer > span:nth-child(even) {
+  transform: scaleX(-1);
+}
+.layer > span:nth-child(3n) {
+  transform: scaleY(-1);
+}
+/* Keep native highlighting until the custom ink is in place. */
+:has(> .layer:not(:empty)) ::selection {
+  background-color: transparent;
+}

@@ -1,4 +1,6 @@
 import { contacts } from "../data/portfolio";
+import PaperTooltip from "./PaperTooltip";
+import EmailLink from "./EmailLink";
 import styles from "./Contacts.module.css";
 import shared from "./Sketch.module.css";
 
@@ -8,24 +10,18 @@ export default function Contacts({ compact = false }) {
     <div className={compact ? styles.compact : styles.social}>
       {contacts.map(({ label, icon: Icon, color, href }) => {
         const icon = <Icon aria-hidden="true" style={{ "--accent": color }} />;
-        if (!href) {
-          const unavailable = `${label} unavailable`;
+        if (href.startsWith("mailto:")) {
           return (
-            <span
-              className={frame}
-              key={label}
-              role="img"
-              aria-label={unavailable}
-              title={unavailable}
-            >
+            <EmailLink key={label} href={href} className={frame} compact={compact}>
               {icon}
-            </span>
+            </EmailLink>
           );
         }
 
         return (
-          <a key={label} className={frame} href={href} aria-label={label}>
-            {icon}
+          <a key={label} className={frame} href={href} aria-label={label}
+            target="_blank" rel="noopener noreferrer">
+            {compact ? icon : <PaperTooltip label={label}>{icon}</PaperTooltip>}
           </a>
         );
       })}

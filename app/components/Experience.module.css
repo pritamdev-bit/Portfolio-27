@@ -18,3 +18,35 @@
   display: block;
   font-size: 15px;
 }
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.heading small {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.heading h3 {
+  margin: 0;
+  font: inherit;
+}
+.company {
+  margin: 6px 0 3px;
+  font-size: 17px;
+}
+.job p {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+.job a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 520px) {
+  .job { padding-left: 28px; }
+  .job:before { left: 2px; }
+}

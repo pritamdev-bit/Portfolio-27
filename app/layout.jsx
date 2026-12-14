@@ -1,5 +1,5 @@
 import localFont from "next/font/local";
-import { profile } from "./data/portfolio";
+import { site } from "./data/site.mjs";
 import "./style.css";
 
 const kalam = localFont({
@@ -10,12 +10,9 @@ const kalam = localFont({
   variable: "--font-kalam",
 });
 
-export const viewport = { themeColor: "#dedcd9" };
+export const viewport = { themeColor: "#cbb49a" };
 
-export const metadata = {
-  title: `${profile.name} — ${profile.role}`,
-  description: `Web apps and desktop tools built by ${profile.name}.`,
-};
+export const metadata = { metadataBase: new URL(site.url) };
 
 export default function Layout({ children }) {
   return (

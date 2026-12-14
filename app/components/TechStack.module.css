@@ -17,7 +17,7 @@
   font-size: 16px;
 }
 
-.details > span {
+:is(.icons, .details) > span {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -29,7 +29,7 @@
 :is(.icons, .details) svg {
   transition: color 240ms ease, transform 240ms ease;
 }
-button:is(:hover, :focus-visible) .icons svg,
+article:is(:hover, :focus-within) .icons svg,
 :is(.icons, .details) > span:hover svg {
   color: color-mix(in srgb, var(--accent), white var(--accent-lift, 0%));
 }

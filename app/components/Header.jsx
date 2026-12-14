@@ -2,6 +2,7 @@
 
 import { useLayoutEffect, useRef } from "react";
 import Navigation from "./Navigation";
+import SelectionMarker from "./SelectionMarker";
 import ThemeToggle from "./ThemeToggle";
 import styles from "./Header.module.css";
 
@@ -23,6 +24,7 @@ export default function Header() {
       <div className={styles.tear} aria-hidden="true" />
       <Navigation label="Main" />
       <ThemeToggle />
+      <SelectionMarker />
     </header>
   );
 }

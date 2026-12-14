@@ -1,0 +1,51 @@
+.trigger {
+  display: inline-flex;
+  position: relative;
+}
+.note {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: calc(100% + 7px);
+  width: max-content;
+  min-width: 39px;
+  padding: 8px 14px;
+  color: #241e16;
+  font-size: 16px;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  translate: calc(-50% + var(--shift, 0px)) var(--offset, -3px);
+  rotate: -2deg;
+  filter: drop-shadow(0 1px 1px #24170352) drop-shadow(1px 3px 3px #24170330);
+}
+.note:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/art-paper.webp") center / 270px auto #fff1cd;
+  background-blend-mode: multiply;
+  mask: url("/ink/note.svg") center / 100% 100% no-repeat;
+}
+dialog .note,
+.note[data-above] {
+  --offset: 3px;
+  top: auto;
+  bottom: calc(100% + 7px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .note {
+    transition: opacity 140ms ease, translate 140ms ease-out, visibility 140ms;
+  }
+}
+.note[data-visible],
+.trigger:hover > .note,
+a:focus-visible > .trigger > .note {
+  visibility: visible;
+  opacity: 1;
+  translate: calc(-50% + var(--shift, 0px)) 0;
+}

@@ -15,6 +15,16 @@
 .quote:before {
   opacity: 0.65;
 }
+.quote blockquote {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
 .quote figcaption {
   align-self: end;
   margin-left: auto;

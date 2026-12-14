@@ -24,14 +24,9 @@
 .compact > :nth-child(3):before {
   transform: rotate(89deg);
 }
-.social span,
-.compact span {
-  opacity: 0.65;
-  cursor: default;
-  transition: opacity 240ms ease;
-}
-:is(.social, .compact) span:hover {
-  opacity: 1;
+.social > *,
+.compact > * {
+  display: flex;
 }
 .social svg,
 .compact svg {

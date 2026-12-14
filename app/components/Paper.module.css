@@ -1,3 +1,10 @@
+/* The pin and tear share one clock, including when scroll direction reverses. */
+@property --release {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
 .skip {
   position: absolute;
   z-index: 2;
@@ -14,9 +21,19 @@
   padding: 0;
 }
 .desk {
-  padding: 30px clamp(13px, 2.8vw, 24px) 48px;
+  --board-gap: 38px;
+  padding: var(--board-gap) clamp(15px, 3.8vw, 30px) 54px;
 }
 .sheet {
+  --release: 0;
+  --pin-end: 0.44;
+  --top-inset: 24px;
+  --nav-height: 43px;
+  --paper-top: calc(var(--top-inset) + 8px);
+  --strip-height: calc(var(--paper-top) + var(--nav-height) + 13px);
+  --cut: url("/ink/nav-tear.svg") center top / 100% var(--strip-height) no-repeat;
+  --silhouette: url("/ink/torn-sheet.svg") center top / 100% 100% no-repeat;
+  --shadow-color: 47 29 12;
   --section-gap: clamp(56px, 10vw, 76px);
   --gutter: clamp(26px, 17vw - 80px, 53px);
   --paper-texture:
@@ -26,17 +43,46 @@
   isolation: isolate;
   max-width: 744px;
   margin: auto;
-  padding: 24px var(--gutter) 54px;
+  padding: var(--top-inset) var(--gutter) 54px;
 }
-.paper {
+.sheet:has(> header[data-torn]) {
+  --release: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sheet {
+    --release-duration: 340ms;
+    transition: --release var(--release-duration) linear;
+  }
+}
+.paper,
+.shadow {
   position: absolute;
   z-index: -1;
   inset: -8px -0.7%;
   pointer-events: none;
-  /* Cast both shadows from the torn silhouette, leaving the ink untouched. */
+  /* Subtract the same piece the navbar carries. Overlap one pixel at rest. */
+  mask: linear-gradient(black, black), var(--cut);
+  mask-position: center, center -1px;
+  mask-composite: subtract;
+}
+/* The pin holds one corner close. The opposite edges lift off the board. */
+.shadow {
+  filter: blur(7px);
+  transform-origin: 4% 1%;
+  transform: skew(0.17deg, 0.55deg) scale(1.006, 1.005);
+}
+.shadow:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  mask: var(--silhouette);
+  background: radial-gradient(ellipse at top left,
+    transparent, rgb(var(--shadow-color) / 0.35) 48%, rgb(var(--shadow-color) / 0.56));
+}
+.paper {
   filter:
-    drop-shadow(1px 3px 2px #29241e36)
-    drop-shadow(4px 13px 13px #29241e42);
+    drop-shadow(0.6px 1px 0.6px rgb(var(--shadow-color) / 0.37))
+    drop-shadow(1px 2px 2px rgb(var(--shadow-color) / 0.25));
 }
 .paper:before,
 .paper:after {
@@ -50,15 +96,49 @@
 }
 .paper:after {
   inset: 0;
-  mask: url("/ink/torn-sheet.svg") center / 100% 100% no-repeat;
-  background: var(--paper-texture);
+  mask: var(--silhouette);
+  background:
+    linear-gradient(133deg, transparent 87%, #513b2312 95%, transparent 99%),
+    linear-gradient(100deg, transparent 90%, #452e1610 97%, transparent 100%),
+    var(--paper-texture);
   filter: var(--paper-tone, none);
 }
 [data-theme="dark"] .sheet {
+  --shadow-color: 0 0 0;
   --paper-tone: grayscale(1) invert(1) contrast(0.76) brightness(0.92);
 }
-[data-theme="dark"] .paper {
-  filter: drop-shadow(1px 3px 2px #0009) drop-shadow(4px 13px 13px #0008);
+.pin {
+  --pull: min(1, calc(var(--release) / var(--pin-end)));
+  /* Start at the attachment point even when a scroll jumps a full page. */
+  position: fixed;
+  z-index: 2;
+  top: calc(var(--board-gap) - 11px);
+  margin-left: calc(3px - var(--gutter));
+  width: clamp(30px, 5.4vw, 38px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  transform-origin: 81% 95%;
+  transform:
+    translate(calc(-19px * var(--pull)), calc(-44px * var(--pull)))
+    rotate(calc(-16deg * var(--pull)))
+    scale(calc(1 + 0.18 * sin(var(--pull) * 90deg)));
+  opacity: clamp(0, calc((1 - var(--pull)) * 1.65), 1);
+}
+.pin:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/pushpin.webp") center / contain no-repeat;
+  filter: grayscale(1) contrast(1.25) brightness(0.88) drop-shadow(1px 2px 1px #0005);
+}
+.pin:before {
+  content: "";
+  position: absolute;
+  inset: 53% -28% -13% 55%;
+  border-radius: 50%;
+  background: rgb(var(--shadow-color) / 0.48);
+  transform: translate(calc(12px * var(--pull)), calc(23px * var(--pull))) rotate(32deg);
+  filter: blur(calc(3px + 5px * var(--pull)));
 }
 .sheet main {
   display: flex;
@@ -68,7 +148,8 @@
 }
 @media (max-width: 600px) {
   .sheet {
+    --top-inset: 25px;
     --gutter: 5vw;
-    padding: 25px var(--gutter) 35px;
+    padding-bottom: 35px;
   }
 }
