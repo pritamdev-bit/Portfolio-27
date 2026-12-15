@@ -22,7 +22,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 As of 2026-12-15, the single-page portfolio builds successfully with Next.js 16.5.1, React 19, JavaScript, CSS Modules, and npm on Node.js 24. The last verified application revision is `db3d586`. Check `git status` and recent commits for changes since this handoff.
 
-The canonical URL is `https://pritam.codes/`. The last public DNS check returned no A or AAAA records for the root domain. The production build and crawler responses were verified locally. Recheck DNS and hosting before reporting live search or sharing results.
+The configured canonical URL is `https://pritam.codes/`. On 2026-12-15 it redirected to `https://www.pritam.codes/`, where the page and all four project sketches returned HTTP 200. Crawler responses were verified locally.
 
 ## Where to make changes
 

@@ -108,8 +108,16 @@ article:nth-child(4n) .card:after {
   width: 100%;
   aspect-ratio: var(--art-ratio);
 }
-.drawing img {
+.drawing {
+  /* Clip the whole preview so the ink blends with a local sheet of paper. */
   clip-path: var(--art-clip);
+}
+.drawing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--paper-texture);
+  filter: var(--paper-tone, none);
 }
 .imageFrame {
   position: relative;
